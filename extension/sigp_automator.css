@@ -1,0 +1,312 @@
+#sigp-auto-panel {
+  position: fixed;
+  top: 72px;
+  right: 18px;
+  width: 360px;
+  max-height: calc(100vh - 92px);
+  background: #161f1a;
+  color: #eef5f0;
+  border: 1px solid #2e8555;
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+  z-index: 2147483640;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  user-select: none;
+}
+
+#sigp-auto-panel * {
+  box-sizing: border-box;
+}
+
+#sigp-auto-panel.sigp-minimized {
+  width: 265px;
+  max-height: none;
+}
+
+#sigp-auto-panel.sigp-minimized .sigp-body {
+  display: none;
+}
+
+.sigp-header {
+  background: linear-gradient(135deg, #246b43, #2e8555);
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: move;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.sigp-title-wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.sigp-title {
+  font-weight: 700;
+  font-size: 13.5px;
+  color: #ffffff;
+  letter-spacing: 0.2px;
+}
+
+.sigp-subtitle {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.sigp-min-btn {
+  background: rgba(0, 0, 0, 0.22);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 6px;
+  width: 26px;
+  height: 26px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sigp-min-btn:hover {
+  background: rgba(0, 0, 0, 0.38);
+}
+
+.sigp-body {
+  padding: 12px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sigp-example-banner {
+  background: #3b2a14;
+  border: 1px solid #85581f;
+  color: #fde68a;
+  border-radius: 7px;
+  padding: 7px 9px;
+  font-size: 11.5px;
+}
+
+.sigp-status-box {
+  background: #1f2c25;
+  border: 1px solid #2f4639;
+  border-radius: 8px;
+  padding: 9px 10px;
+}
+
+.sigp-status-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.sigp-badge-running {
+  background: #1e6f43;
+  color: #d7ffe7;
+}
+
+.sigp-badge-paused {
+  background: #3a4740;
+  color: #d6e2db;
+}
+
+.sigp-badge-done {
+  background: #2563eb;
+  color: #eff6ff;
+}
+
+.sigp-progress-wrap {
+  width: 100%;
+  height: 7px;
+  background: #101713;
+  border-radius: 99px;
+  overflow: hidden;
+  margin-top: 6px;
+}
+
+.sigp-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #34d399, #10b981);
+  transition: width 0.25s ease;
+}
+
+.sigp-stats {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: #b7ccc0;
+  margin-top: 5px;
+}
+
+.sigp-btn-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+
+.sigp-btn {
+  padding: 8px 10px;
+  border-radius: 7px;
+  border: none;
+  font-weight: 600;
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: filter 0.15s ease, opacity 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.sigp-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.sigp-btn:not(:disabled):hover {
+  filter: brightness(1.1);
+}
+
+.sigp-btn-primary {
+  background: #22c55e;
+  color: #072612;
+  grid-column: span 2;
+  font-size: 13px;
+  padding: 9px 12px;
+}
+
+.sigp-btn-stop {
+  background: #ef4444;
+  color: #ffffff;
+  grid-column: span 2;
+  font-size: 13px;
+  padding: 9px 12px;
+}
+
+.sigp-btn-secondary {
+  background: #2a3b31;
+  color: #e6f2ea;
+  border: 1px solid #3c5446;
+}
+
+.sigp-btn-import {
+  background: #1e3a5f;
+  color: #dbeafe;
+  border: 1px solid #3b82f6;
+  grid-column: span 2;
+}
+
+.sigp-btn-warn {
+  background: #3b2e1e;
+  color: #fcd34d;
+  border: 1px solid #6b4e24;
+}
+
+.sigp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sigp-field label {
+  font-size: 11.5px;
+  color: #b7ccc0;
+  font-weight: 600;
+}
+
+.sigp-select, .sigp-input {
+  width: 100%;
+  background: #101713;
+  color: #eef5f0;
+  border: 1px solid #354c3f;
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 12px;
+}
+
+.sigp-check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  font-size: 11.5px;
+  color: #cfe0d6;
+  cursor: pointer;
+}
+
+.sigp-check-row input {
+  margin-top: 2px;
+  accent-color: #22c55e;
+}
+
+.sigp-preview {
+  background: #0f1612;
+  border: 1px solid #2b3e33;
+  border-radius: 6px;
+  padding: 7px 8px;
+  font-size: 11px;
+  color: #cde3d5;
+  white-space: pre-wrap;
+  max-height: 92px;
+  overflow-y: auto;
+  user-select: text;
+}
+
+.sigp-import-drawer {
+  background: #121b16;
+  border: 1px solid #3b82f6;
+  border-radius: 8px;
+  padding: 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.sigp-import-textarea {
+  width: 100%;
+  height: 95px;
+  background: #0b110e;
+  color: #eef5f0;
+  border: 1px solid #354c3f;
+  border-radius: 6px;
+  padding: 6px;
+  font-size: 11px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  resize: vertical;
+}
+
+.sigp-log {
+  background: #0c120e;
+  border: 1px solid #25362c;
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10.5px;
+  color: #9fb5a5;
+  max-height: 88px;
+  overflow-y: auto;
+  user-select: text;
+}
+
+.sigp-log-line {
+  padding: 1.5px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  color: #a9c4b4;
+}
+
+.sigp-log-line:last-child {
+  border-bottom: none;
+  color: #ffffff;
+  font-weight: 600;
+}
