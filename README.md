@@ -1,12 +1,14 @@
 # 📚 SIGP Diário Automático
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Manifest-V3-2e8555?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Manifest V3" />
-  <img src="https://img.shields.io/badge/Navegadores-Opera%20GX%20%7C%20Chrome%20%7C%20Edge%20%7C%20Brave-ff1b2d?style=for-the-badge&logo=opera&logoColor=white" alt="Browsers" />
-  <img src="https://img.shields.io/badge/JavaScript-Vanilla%20ES6+-f7df1e?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript" />
-  <img src="https://img.shields.io/badge/Python-3.8+-3776ab?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
-  <img src="https://img.shields.io/badge/Privacidade-100%25%20Local%20(LGPD)-10b981?style=for-the-badge" alt="LGPD" />
-  <img src="https://img.shields.io/badge/Licen%C3%A7a-MIT-blue?style=for-the-badge" alt="MIT License" />
+  <img src="https://img.shields.io/badge/JavaScript-ES2022-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript" />
+  <img src="https://img.shields.io/badge/HTML5-DOM%20UI-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5" />
+  <img src="https://img.shields.io/badge/CSS3-Painel%20Isolado-1572B6?style=for-the-badge&logo=css&logoColor=white" alt="CSS3" />
+  <img src="https://img.shields.io/badge/Python-3.8+-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
+  <img src="https://img.shields.io/badge/Manifest-V3-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Manifest V3" />
+  <img src="https://img.shields.io/badge/Opera%20GX%20%7C%20Chrome%20%7C%20Edge%20%7C%20Brave-FF1B2D?style=for-the-badge&logo=opera&logoColor=white" alt="Navegadores" />
+  <img src="https://img.shields.io/badge/Privacidade-100%25%20Local%20(LGPD)-10B981?style=for-the-badge" alt="LGPD" />
+  <img src="https://img.shields.io/badge/Licen%C3%A7a-MIT-2563EB?style=for-the-badge" alt="MIT License" />
 </p>
 
 > Extensão de navegador open-source para **lançamento automatizado em lote de diários de classe** no portal **SIGP - Educação** (`educacao.sintesetecnologia.com.br`), preservando integralmente a chamada dos alunos e lidando automaticamente com as peculiaridades de navegação JSF/PrimeFaces do sistema.
@@ -37,18 +39,21 @@ O **SIGP Diário Automático** transforma horas de digitação mecânica em um p
 
 ---
 
-## 🛠️ Ferramentas e Tecnologias Utilizadas
+## 🛠️ Linguagens, Ferramentas e Tecnologias Utilizadas
 
-Este projeto foi construído combinando automação de navegador, engenharia reversa de DOM e processamento assistido de documentos:
+Cada linguagem e ferramenta deste projeto cumpre um papel específico na automação segura do portal escolar:
 
-| Camada / Etapa | Ferramenta / Tecnologia | Papel no Projeto |
+| Linguagem / Ferramenta | Categoria | Para que foi usada no projeto |
 | :--- | :--- | :--- |
-| **Transcrição & Engenharia** | **Arena.ai (Agent Mode)** | Leitura óptica assistida de páginas manuscritas do diário físico, padronização de códigos da BNCC e arquitetura da máquina de estados. |
-| **Extensão de Navegador** | **Chromium Manifest V3** | Injeção segura de scripts e estilos (`content_scripts` + `web_accessible_resources`) compatível com Opera GX, Chrome, Edge e Brave. |
-| **Automação Front-end** | **JavaScript Vanilla (ES2022)** | Máquina de estados assíncrona sem dependências pesadas, parser embutido de `.txt`/`.json` e painel flutuante arrastável. |
-| **Integração JSF / PrimeFaces** | **DOM Events + PrimeFaces Queue** | Sincronização com `PrimeFaces.ajax.Queue` e `jQuery.active` para respeitar o ciclo de vida do `javax.faces.ViewState` tanto em `<p:calendar>` quanto em `<p:datePicker>`. |
-| **Persistência Local** | **Web Storage API (`localStorage`)** | Manutenção transacional do estado (`select_date` → `awaiting_form` → `saving`) entre navegações completas `.xhtml`. |
-| **Scripts Utilitários & Ícones** | **Python 3 + Pillow (PIL)** | Script CLI opcional para converter/validar arquivos `.txt` em `dados_diario.js` e geração programática dos ícones da extensão. |
+| **JavaScript (ES2022 Vanilla)** | Linguagem Principal | Construção de todo o motor assíncrono da máquina de estados (`sigp_automator.js`), parser nativo de arquivos `.txt` e `.json`, leitura/validação de datas no cabeçalho e controle do ciclo de cliques sem depender de bibliotecas externas. |
+| **HTML5 (DOM Dinâmico)** | Marcação / Interface | Renderização dinâmica do painel flutuante de controle, modais de importação, barra de progresso, seletor de datas e prévia em tempo real do conteúdo a ser lançado. |
+| **CSS3** | Estilização | Estilização isolada (`sigp_automator.css`) com prefixos próprios (`#sigp-auto-*`) para que o painel flutuante arrastável nunca entre em conflito com os temas CSS do PrimeFaces/Bootstrap do portal. |
+| **Python 3 + Pillow (PIL)** | Linguagem / Utilitários | Criação do conversor CLI opcional (`scripts/converter_txt_para_extensao.py`) que transforma um `.txt` em `dados_diario.js` validado, além da geração programática dos ícones PNG (`48x48` e `128x128`). |
+| **Chromium Manifest V3** | Plataforma de Extensão | Arquitetura moderna de extensão (`manifest.json` + `loader.js`) usando `content_scripts` e `web_accessible_resources`, garantindo compatibilidade nativa com **Opera GX, Chrome, Edge e Brave**. |
+| **Integração JSF / PrimeFaces** | Sincronização de DOM | Monitoramento de `PrimeFaces.ajax.Queue` e `jQuery.active` antes de cada clique para respeitar o `javax.faces.ViewState` tanto em componentes `<p:calendar>` quanto `<p:datePicker>`. |
+| **Web Storage API (`localStorage`)** | Persistência no Navegador | Armazenamento transacional da fila de datas, status (`salvo`, `pulado`, `pendente`) e conteúdo importado entre recarregamentos completos de páginas `.xhtml`. |
+| **Arena.ai (Agent Mode)** | Assistente de Engenharia | Apoio na transcrição óptica estruturada de diários manuscritos, padronização de códigos da BNCC e desenho dos casos de borda da máquina de estados. |
+| **Git & GitHub** | Versionamento | Controle de versão e distribuição pública com regras de `.gitignore` voltadas à proteção de dados escolares sensíveis. |
 
 ---
 
@@ -72,28 +77,23 @@ flowchart TD
 
 ---
 
-## 🚀 Como Instalar (Opera GX, Chrome, Edge ou Brave)
+## 🚀 Como Instalar e Usar (Opera GX, Chrome, Edge ou Brave)
 
+### 1. Instalação da extensão
 1. **Baixe ou clone este repositório:**
    ```bash
    git clone https://github.com/jpedro-io/AutomatizadorDodiario2.git
    ```
    *(Se baixou como `.zip`, extraia para uma pasta comum no computador).*
-
 2. **Abra a página de extensões do seu navegador:**
    - **Opera / Opera GX:** `opera://extensions`
    - **Google Chrome:** `chrome://extensions`
    - **Microsoft Edge:** `edge://extensions`
    - **Brave:** `brave://extensions`
-
 3. Ative a chave **Modo do desenvolvedor** (*Developer mode*) no canto superior direito.
-
 4. Clique em **Carregar sem compactação** (*Load unpacked*) e selecione a pasta **`extension`** que está dentro deste repositório.
 
----
-
-## 📖 Como Preparar e Usar o Seu Diário
-
+### 2. Preparando e lançando o diário
 > ⚠️ **Importante:** Por padrão, a extensão vem carregada apenas com **dados fictícios de demonstração** (`exemplos/diario_exemplo.txt`). Antes de rodar em produção, prepare o arquivo do seu diário seguindo o guia detalhado em **[PREENCHIMENTO.md](./PREENCHIMENTO.md)**.
 
 1. Prepare seu arquivo `.txt` seguindo as instruções em **[PREENCHIMENTO.md](./PREENCHIMENTO.md)** (lá também há um **prompt pronto** caso queira transcrever fotos do seu caderno/diário físico automaticamente).
@@ -110,22 +110,22 @@ flowchart TD
 
 ```text
 AutomatizadorDodiario2/
-├── extension/                        # Pasta que deve ser carregada no navegador (Load unpacked)
-│   ├── icons/                        # Ícones 48x48 e 128x128 da extensão
-│   ├── manifest.json                 # Configuração Manifest V3
-│   ├── loader.js                     # Injetor seguro de estilos e scripts no contexto da página
-│   ├── dados_diario.js               # Dataset inicial (contém apenas dados fictícios de exemplo)
-│   ├── sigp_automator.js             # Motor de automação, parser .txt/.json e painel flutuante
-│   └── sigp_automator.css            # Estilos isolados do painel flutuante
+├── extension/                         # Pasta que deve ser carregada no navegador (Load unpacked)
+│   ├── icons/                         # Ícones 48x48 e 128x128 da extensão
+│   ├── manifest.json                  # Configuração Manifest V3
+│   ├── loader.js                      # Injetor seguro de estilos e scripts no contexto da página
+│   ├── dados_diario.js                # Dataset inicial (contém apenas dados fictícios de exemplo)
+│   ├── sigp_automator.js              # Motor de automação, parser .txt/.json e painel flutuante
+│   └── sigp_automator.css             # Estilos isolados do painel flutuante
 ├── exemplos/
-│   ├── diario_exemplo.txt            # Modelo vertical em texto simples pronto para copiar/adaptar
-│   └── diario_exemplo.json           # Modelo equivalente estruturado em JSON
+│   ├── diario_exemplo.txt             # Modelo vertical em texto simples pronto para copiar/adaptar
+│   └── diario_exemplo.json            # Modelo equivalente estruturado em JSON
 ├── scripts/
 │   └── converter_txt_para_extensao.py # Utilitário opcional para embutir um .txt em dados_diario.js
-├── PREENCHIMENTO.md                  # Guia completo de formatação + prompt de transcrição por foto
-├── README.md                         # Documentação principal do projeto
-├── LICENSE                           # Licença MIT
-└── .gitignore                        # Proteção contra envio acidental de diários pessoais ao Git
+├── PREENCHIMENTO.md                   # Guia completo de formatação + prompt de transcrição por foto
+├── README.md                          # Documentação principal do projeto
+├── LICENSE                            # Licença MIT
+└── .gitignore                         # Proteção contra envio acidental de diários pessoais ao Git
 ```
 
 ---
@@ -137,6 +137,7 @@ AutomatizadorDodiario2/
 
 ---
 
-## 📄 Licença
+## 👤 Autor e Licença
 
-Distribuído sob a licença **MIT**. Veja o arquivo [LICENSE](./LICENSE) para mais detalhes.
+Desenvolvido por **João Pedro Campos Rocha** ([`@jpedro-io`](https://github.com/jpedro-io)).  
+Distribuído sob a licença **MIT** — veja [LICENSE](./LICENSE) para mais detalhes.
